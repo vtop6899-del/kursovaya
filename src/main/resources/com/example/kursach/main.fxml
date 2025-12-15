@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.kursach.MainController"
+      spacing="10">
+
+
+    <MenuBar>
+        <Menu text="Репозиторий">
+            <MenuItem text="Создать новый" onAction="#createRepo"/>
+            <MenuItem text="Открыть существующий" onAction="#openRepo"/>
+            <SeparatorMenuItem/>
+            <MenuItem text="Выход" onAction="#exitApp"/>
+        </Menu>
+    </MenuBar>
+
+
+    <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+
+
+        <Tab text="Обзор">
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="Статус репозитория:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="statusLabel" text="Репозиторий не открыт" style="-fx-font-size: 14;"/>
+                <Separator/>
+                <Label text="Файлы в репозитории:" style="-fx-font-weight: bold;"/>
+                <ListView fx:id="fileList" prefHeight="400"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text="Файлы и изменения">
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Имя файла:"/>
+                    <TextField fx:id="fileNameField" prefWidth="300" promptText="Например: Main.java"/>
+                    <Button text="Сохранить файл" onAction="#saveCurrentFile"/>
+                </HBox>
+                <TextArea fx:id="codeEditor" prefHeight="500" wrapText="true" promptText="Здесь редактируйте код файла"/>
+                <Separator/>
+                <HBox spacing="10">
+                    <TextField fx:id="commitMessageField" prefWidth="400" promptText="Сообщение коммита (необязательно)"/>
+                    <Button text="Зафиксировать изменения (Commit)" onAction="#commitChanges" style="-fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+        </Tab>
+
+
+        <Tab text="История коммитов">
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <TableView fx:id="commitTable" prefHeight="400">
+                    <columns>
+                        <TableColumn text="ID коммита" prefWidth="100"/>
+                        <TableColumn text="Сообщение" prefWidth="350"/>
+                        <TableColumn text="Дата и время" prefWidth="150"/>
+                    </columns>
+                </TableView>
+                <Button text="Откатиться к выбранному коммиту" onAction="#checkoutCommit"/>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>
